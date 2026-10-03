@@ -1,1 +1,5 @@
-print("Bonjour depuis Python")
+print("Bonjour avec Python")
+longueur = input("Quelle longueur veux-tu pour ton mot-de-passe? ")
+longueur = int(longueur)
+print(type(longueur))
+print(longueur + 1)
