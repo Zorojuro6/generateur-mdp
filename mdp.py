@@ -1,5 +1,9 @@
 print("Bonjour avec Python")
-longueur = input("Quelle longueur veux-tu pour ton mot-de-passe? ")
-longueur = int(longueur)
-print(type(longueur))
-print(longueur + 1)
+while True:
+        saisie = input("Quelle longueur veux-tu pour ton mot-de-passe?")
+        try:
+            longueur = int(saisie)
+            break
+        except ValueError:
+            print("Ce n'est pas un nombre")
+print(f"Longueur choisie: {longueur}")
