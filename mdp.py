@@ -11,6 +11,7 @@ while True:
             longueur = int(saisie)
             if longueur >= 8:
                   break
+            print("Un mot de passe doit faire au moins 8 caractères")
         except ValueError:
             print("Ce n'est pas un nombre")
 
