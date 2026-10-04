@@ -17,5 +17,6 @@ mot_de_passe =""
 for _ in range(longueur):
      mot_de_passe += secrets.choice(string.ascii_letters + string.digits)
 
-     print(mot_de_passe)
+
+print(mot_de_passe)
  
