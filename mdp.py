@@ -1,7 +1,7 @@
 import secrets
 import string
 
-caracteres = string.ascii_letters + string.digits
+caracteres = string.ascii_letters + string.digits + string.punctuation
 
 print("Bonjour avec Python")
 
@@ -17,8 +17,7 @@ while True:
 
 mot_de_passe =""
 for _ in range(longueur):
-     mot_de_passe += secrets.choice(string.ascii_letters + string.digits)
-
+     mot_de_passe += secrets.choice(string.ascii_letters + string.digits + string.punctuation)
 
 print(mot_de_passe)
  
