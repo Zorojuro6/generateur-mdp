@@ -1,4 +1,10 @@
+import secrets
+import string
+
+caracteres = string.ascii_letters + string.digits
+
 print("Bonjour avec Python")
+
 while True:
         saisie = input("Quelle longueur veux-tu pour ton mot-de-passe?")
         try:
@@ -6,4 +12,10 @@ while True:
             break
         except ValueError:
             print("Ce n'est pas un nombre")
-print(f"Longueur choisie: {longueur}")
+
+mot_de_passe =""
+for _ in range(longueur):
+     mot_de_passe += secrets.choice(string.ascii_letters + string.digits)
+
+     print(mot_de_passe)
+ 
