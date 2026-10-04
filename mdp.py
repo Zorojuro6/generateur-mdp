@@ -1,7 +1,13 @@
 import secrets
 import string
 
-caracteres = string.ascii_letters + string.digits + string.punctuation
+def generer_mot_de_passe(longueur):
+ caracteres = string.ascii_letters + string.digits + string.punctuation
+ mot_de_passe =""
+ for _ in range(longueur):
+     mot_de_passe += secrets.choice(caracteres)
+ return mot_de_passe
+
 
 print("Bonjour avec Python")
 
@@ -15,9 +21,5 @@ while True:
         except ValueError:
             print("Ce n'est pas un nombre")
 
-mot_de_passe =""
-for _ in range(longueur):
-     mot_de_passe += secrets.choice(string.ascii_letters + string.digits + string.punctuation)
-
-print(mot_de_passe)
+print(generer_mot_de_passe(longueur))
  
