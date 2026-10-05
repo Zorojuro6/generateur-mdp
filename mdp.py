@@ -28,7 +28,7 @@ if args.longueur is None:
 else:
     longueur = args.longueur
     if longueur < LONGUEUR_MIN:
-        parser.error(f"{LONGUEUR_MIN}")            
+        parser.error(f"Un mot de passe doit faire au moins {LONGUEUR_MIN} caractères")            
 
 print(generer_mot_de_passe(longueur))
  
