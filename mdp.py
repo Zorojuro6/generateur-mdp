@@ -1,5 +1,8 @@
+import argparse
 import secrets
 import string
+
+LONGUEUR_MIN = 8
 
 def generer_mot_de_passe(longueur):
  caracteres = string.ascii_letters + string.digits + string.punctuation
@@ -8,18 +11,24 @@ def generer_mot_de_passe(longueur):
      mot_de_passe += secrets.choice(caracteres)
  return mot_de_passe
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--longueur", type=int, default=None, help="longueur du mot de passe")
+args = parser.parse_args()
 
-print("Bonjour avec Python")
-
-while True:
+if args.longueur is None:
+    while True:
         saisie = input("Quelle longueur veux-tu pour ton mot-de-passe?")
         try:
             longueur = int(saisie)
-            if longueur >= 8:
+            if longueur >= LONGUEUR_MIN:
                   break
-            print("Un mot de passe doit faire au moins 8 caractères")
+            print(f"Un mot de passe doit faire au moins {LONGUEUR_MIN} caractères")
         except ValueError:
             print("Ce n'est pas un nombre")
+else:
+    longueur = args.longueur
+    if longueur < LONGUEUR_MIN:
+        parser.error(f"{LONGUEUR_MIN}")            
 
 print(generer_mot_de_passe(longueur))
  
