@@ -13,25 +13,28 @@ def generer_mot_de_passe(longueur, avec_symboles=True):
             mot_de_passe += secrets.choice(caracteres)
      return mot_de_passe
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--longueur", type=int, default=None, help="longueur du mot de passe")
-parser.add_argument("--sans-symboles", action="store_true", help="n'utilise que lettres et chiffres")
-args = parser.parse_args()
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--longueur", type=int, default=None, help="longueur du mot de passe")
+    parser.add_argument("--sans-symboles", action="store_true", help="n'utilise que lettres et chiffres")
+    args = parser.parse_args()
 
-if args.longueur is None:
-    while True:
-        saisie = input("Quelle longueur veux-tu pour ton mot-de-passe ?")
-        try:
-            longueur = int(saisie)
-            if longueur >= LONGUEUR_MIN:
-                  break
-            print(f"Un mot de passe doit faire au moins {LONGUEUR_MIN} caractères")
-        except ValueError:
-            print("Ce n'est pas un nombre")
-else:
-    longueur = args.longueur
-    if longueur < LONGUEUR_MIN:
-        parser.error(f"Un mot de passe doit faire au moins {LONGUEUR_MIN} caractères")            
+    if args.longueur is None:
+        while True:
+            saisie = input("Quelle longueur veux-tu pour ton mot-de-passe ?")
+            try:
+                longueur = int(saisie)
+                if longueur >= LONGUEUR_MIN:
+                    break
+                print(f"Un mot de passe doit faire au moins {LONGUEUR_MIN} caractères")
+            except ValueError:
+                print("Ce n'est pas un nombre")
+    else:
+        longueur = args.longueur
+        if longueur < LONGUEUR_MIN:
+            parser.error(f"Un mot de passe doit faire au moins {LONGUEUR_MIN} caractères")            
 
-print(generer_mot_de_passe(longueur, not args.sans_symboles))
- 
+    print(generer_mot_de_passe(longueur, not args.sans_symboles))
+
+if __name__=="__main__":
+    main()    

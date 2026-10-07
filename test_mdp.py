@@ -1,0 +1,1 @@
+from mdp import generer_mot_de_passe
