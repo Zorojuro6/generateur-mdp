@@ -5,6 +5,8 @@ import string
 LONGUEUR_MIN = 8
 
 def generer_mot_de_passe(longueur, avec_symboles=True):
+     if longueur < LONGUEUR_MIN:
+        raise ValueError(f"La longueur doit être au moins de {LONGUEUR_MIN} caractères")
      caracteres = string.ascii_letters + string.digits
      if avec_symboles:
         caracteres += string.punctuation
