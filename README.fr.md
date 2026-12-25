@@ -1,3 +1,5 @@
+Français | [English](README.md)
+
 # Générateur de mots de passe
 Génère des mots de passe suivant une logique précis. Codé en python.
 
